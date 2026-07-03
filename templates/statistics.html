@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Statistics Dashboard</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📰</div>
+            <div>
+                <h2>Fake News</h2>
+                <span>AI Detector</span>
+            </div>
+        </div>
+
+        <ul class="menu">
+
+            <li onclick="window.location='/'">
+                <i class="bi bi-grid-fill"></i>
+                Dashboard
+            </li>
+
+            <li onclick="window.location='/history'">
+                <i class="bi bi-clock-history"></i>
+                History
+            </li>
+
+            <li class="active">
+                <i class="bi bi-bar-chart-fill"></i>
+                Statistics
+            </li>
+
+            <li>
+                <i class="bi bi-cpu-fill"></i>
+                AI Model
+            </li>
+
+            <li>
+                <i class="bi bi-person-circle"></i>
+                Developer
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Statistics Dashboard</h1>
+                <p>Machine Learning Prediction Analytics</p>
+            </div>
+
+        </div>
+
+        <!-- Stats Cards -->
+
+        <section class="hero-cards">
+
+            <div class="hero-card">
+
+                <i class="bi bi-database-fill"></i>
+
+                <h2>{{ total_predictions }}</h2>
+
+                <p>Total Predictions</p>
+
+            </div>
+
+            <div class="hero-card">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <h2>{{ real_news }}</h2>
+
+                <p>Real News</p>
+
+            </div>
+
+            <div class="hero-card">
+
+                <i class="bi bi-x-circle-fill"></i>
+
+                <h2>{{ fake_news }}</h2>
+
+                <p>Fake News</p>
+
+            </div>
+
+        </section>
+
+        <!-- Analytics -->
+
+        <section class="prediction-box">
+
+            <div class="left-panel">
+
+                <h2>Project Analytics</h2>
+
+                <table class="history-table">
+
+                    <tr>
+                        <th>Model</th>
+                        <td>Logistic Regression</td>
+                    </tr>
+
+                    <tr>
+                        <th>Vectorizer</th>
+                        <td>TF-IDF</td>
+                    </tr>
+
+                    <tr>
+                        <th>Accuracy</th>
+                        <td>98.71%</td>
+                    </tr>
+
+                    <tr>
+                        <th>Dataset</th>
+                        <td>44,000+ Articles</td>
+                    </tr>
+
+                    <tr>
+                        <th>Language</th>
+                        <td>Python</td>
+                    </tr>
+
+                    <tr>
+                        <th>Framework</th>
+                        <td>Flask</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="right-panel">
+
+                <div class="ai-card">
+
+                    <h3>
+                        <i class="bi bi-bar-chart-line-fill"></i>
+                        Prediction Summary
+                    </h3>
+
+                    <br>
+
+                    <p>
+                        ✔ Total Predictions :
+                        <strong>{{ total_predictions }}</strong>
+                    </p>
+
+                    <br>
+
+                    <p>
+                        ✅ Real News :
+                        <strong>{{ real_news }}</strong>
+                    </p>
+
+                    <br>
+
+                    <p>
+                        ❌ Fake News :
+                        <strong>{{ fake_news }}</strong>
+                    </p>
+
+                    <br>
+
+                    <p>
+                        🤖 Model Accuracy :
+                        <strong>98.71%</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

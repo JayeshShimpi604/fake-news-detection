@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Model Information</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">📰</div>
+
+            <div>
+
+                <h2>Fake News</h2>
+
+                <span>AI Detector</span>
+
+            </div>
+
+        </div>
+
+        <ul class="menu">
+
+            <li onclick="window.location='/'">
+                <i class="bi bi-grid-fill"></i>
+                Dashboard
+            </li>
+
+            <li onclick="window.location='/history'">
+                <i class="bi bi-clock-history"></i>
+                History
+            </li>
+
+            <li onclick="window.location='/statistics'">
+                <i class="bi bi-bar-chart-fill"></i>
+                Statistics
+            </li>
+
+            <li class="active">
+                <i class="bi bi-cpu-fill"></i>
+                AI Model
+            </li>
+
+            <li>
+                <i class="bi bi-person-circle"></i>
+                Developer
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>AI Model Details</h1>
+
+                <p>Machine Learning Model Configuration & Performance</p>
+
+            </div>
+
+        </div>
+
+        <!-- Hero Cards -->
+
+        <section class="hero-cards">
+
+            <div class="hero-card">
+
+                <i class="bi bi-cpu-fill"></i>
+
+                <h2>Logistic Regression</h2>
+
+                <p>Classification Algorithm</p>
+
+            </div>
+
+            <div class="hero-card">
+
+                <i class="bi bi-speedometer2"></i>
+
+                <h2>98.71%</h2>
+
+                <p>Accuracy</p>
+
+            </div>
+
+            <div class="hero-card">
+
+                <i class="bi bi-lightning-charge-fill"></i>
+
+                <h2>0.30 Sec</h2>
+
+                <p>Prediction Time</p>
+
+            </div>
+
+        </section>
+
+        <!-- Model Details -->
+
+        <section class="prediction-box">
+
+            <div class="left-panel">
+
+                <h2>Model Information</h2>
+
+                <table class="history-table">
+
+                    <tr>
+                        <th>Algorithm</th>
+                        <td>Logistic Regression</td>
+                    </tr>
+
+                    <tr>
+                        <th>Vectorizer</th>
+                        <td>TF-IDF</td>
+                    </tr>
+
+                    <tr>
+                        <th>Dataset</th>
+                        <td>Fake.csv + True.csv</td>
+                    </tr>
+
+                    <tr>
+                        <th>Total Dataset</th>
+                        <td>44,000+ News Articles</td>
+                    </tr>
+
+                    <tr>
+                        <th>Programming Language</th>
+                        <td>Python</td>
+                    </tr>
+
+                    <tr>
+                        <th>Framework</th>
+                        <td>Flask</td>
+                    </tr>
+
+                    <tr>
+                        <th>Machine Learning Library</th>
+                        <td>Scikit-learn</td>
+                    </tr>
+
+                    <tr>
+                        <th>NLP Library</th>
+                        <td>NLTK</td>
+                    </tr>
+
+                    <tr>
+                        <th>Database</th>
+                        <td>SQLite</td>
+                    </tr>
+
+                    <tr>
+                        <th>Model Accuracy</th>
+                        <td>98.71%</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="right-panel">
+
+                <div class="ai-card">
+
+                    <h3>
+
+                        <i class="bi bi-robot"></i>
+
+                        AI Workflow
+
+                    </h3>
+
+                    <br>
+
+                    <p>📰 User enters News Article</p>
+
+                    <br>
+
+                    <p>🧹 Text Cleaning (NLP)</p>
+
+                    <br>
+
+                    <p>📊 TF-IDF Feature Extraction</p>
+
+                    <br>
+
+                    <p>🤖 Logistic Regression Prediction</p>
+
+                    <br>
+
+                    <p>✅ Display REAL / FAKE Result</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Technologies -->
+
+        <section class="hero-cards">
+
+            <div class="hero-card">
+
+                <i class="bi bi-filetype-py"></i>
+
+                <h3>Python</h3>
+
+            </div>
+
+            <div class="hero-card">
+
+                <i class="bi bi-diagram-3-fill"></i>
+
+                <h3>Scikit-learn</h3>
+
+            </div>
+
+            <div class="hero-card">
+
+                <i class="bi bi-chat-left-text-fill"></i>
+
+                <h3>NLTK</h3>
+
+            </div>
+
+            <div class="hero-card">
+
+                <i class="bi bi-server"></i>
+
+                <h3>Flask</h3>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

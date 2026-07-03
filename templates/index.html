@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fake News Detection Dashboard</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                📰
+            </div>
+
+            <div>
+
+                <h2>Fake News</h2>
+
+                <span>AI Detector</span>
+
+            </div>
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active" onclick="window.location='/'">
+    <i class="bi bi-grid-fill"></i>
+    Dashboard
+</li>
+
+<li onclick="window.location='/history'">
+    <i class="bi bi-clock-history"></i>
+    History
+</li>
+
+<li onclick="window.location='/statistics'">
+    <i class="bi bi-bar-chart-fill"></i>
+    Statistics
+</li>
+
+<li onclick="window.location='/model'">
+    <i class="bi bi-cpu-fill"></i>
+    AI Model
+</li>
+
+<li onclick="window.location='/developer'">
+    <i class="bi bi-person-circle"></i>
+    Developer
+</li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <!-- Top Bar -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>
+
+                    Fake News Detection Dashboard
+
+                </h1>
+
+                <p>
+
+                    AI Powered News Classification using Machine Learning
+
+                </p>
+
+            </div>
+
+            <div class="status">
+
+                <span class="live-dot"></span>
+
+                Model Online
+
+            </div>
+
+        </div>
+
+        <!-- Hero Cards -->
+
+        <section class="hero-cards">
+
+            <div class="hero-card">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <h2>98.71%</h2>
+
+                <p>Model Accuracy</p>
+
+            </div>
+
+            <div class="hero-card">
+
+                <i class="bi bi-newspaper"></i>
+
+                <h2>44K+</h2>
+
+                <p>Articles Trained</p>
+
+            </div>
+
+            <div class="hero-card">
+
+                <i class="bi bi-lightning-charge-fill"></i>
+
+                <h2>0.3 Sec</h2>
+
+                <p>Prediction Time</p>
+
+            </div>
+
+        </section>
+
+        <!-- Input Section -->
+
+        <section class="prediction-box">
+
+            <div class="left-panel">
+
+                <h2>
+
+                    Analyze News Article
+
+                </h2>
+
+                <p>
+
+                    Paste your news article below and let our
+                    Machine Learning model predict whether
+                    the news is REAL or FAKE.
+
+                </p>
+
+                <form action="/predict" method="POST">
+
+                    <textarea
+
+                        name="news"
+
+                        placeholder="Paste complete news article here..."
+
+                        required></textarea>
+
+                    <button type="submit">
+
+                        <i class="bi bi-search"></i>
+
+                        Analyze News
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="right-panel">
+
+                <img
+
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+
+                    alt="AI">
+
+                <div class="ai-card">
+
+                    <h3>
+
+                        AI News Analyzer
+
+                    </h3>
+
+                    <p>
+
+                        Uses NLP + TF-IDF +
+                        Logistic Regression
+                        to classify articles
+                        with high accuracy.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+                <!-- ================= RESULT SECTION ================= -->
+
+        {% if prediction %}
+
+        <section class="result-section">
+
+            <div class="result-card">
+
+                <div class="result-header">
+
+                    <h2>Prediction Result</h2>
+
+                    <span class="badge">AI Analysis</span>
+
+                </div>
+
+                <div class="prediction-text">
+
+                    {% if "REAL" in prediction %}
+
+                    <h1 class="real-news">
+                        ✅ {{ prediction }}
+                    </h1>
+
+                    {% else %}
+
+                    <h1 class="fake-news">
+                        ❌ {{ prediction }}
+                    </h1>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="confidence">
+
+                    <p>Confidence Score</p>
+
+                    <div class="progress">
+
+                        <div class="progress-bar"
+                            style="width: {{ confidence }}%;">
+
+                            {{ confidence }}%
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="tips-card">
+
+                <h3>
+
+                    <i class="bi bi-lightbulb-fill"></i>
+
+                    AI Recommendation
+
+                </h3>
+
+                <ul>
+
+                    <li>✔ Verify the news from trusted sources.</li>
+
+                    <li>✔ Don't share suspicious articles.</li>
+
+                    <li>✔ Cross-check facts before believing.</li>
+
+                    <li>✔ Look for official announcements.</li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        <!-- ================= STATS ================= -->
+
+        <section class="bottom-cards">
+
+            <div class="bottom-card">
+
+                <i class="bi bi-cpu-fill"></i>
+
+                <h3>Algorithm</h3>
+
+                <p>Logistic Regression</p>
+
+            </div>
+
+            <div class="bottom-card">
+
+                <i class="bi bi-file-earmark-text-fill"></i>
+
+                <h3>Vectorizer</h3>
+
+                <p>TF-IDF</p>
+
+            </div>
+
+            <div class="bottom-card">
+
+                <i class="bi bi-robot"></i>
+
+                <h3>Framework</h3>
+
+                <p>Flask + Python</p>
+
+            </div>
+
+            <div class="bottom-card">
+
+                <i class="bi bi-speedometer2"></i>
+
+                <h3>Status</h3>
+
+                <p>Running Successfully</p>
+
+            </div>
+
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>
+
+                © 2026 Fake News Detection System
+
+                | Developed by Jayesh Shimpi
+
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
